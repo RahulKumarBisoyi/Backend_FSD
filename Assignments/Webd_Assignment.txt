@@ -1,0 +1,797 @@
+ use CompanyDB
+|
+| db.Employees.insertMany([
+|     {
+|         employeeId:101,
+|         name:"Amit",
+|         age:25,
+|         department:"IT",
+|         designation:"Developer",
+|         salary:60000,
+|         city:"Delhi"
+|     },
+|     {
+|         employeeId:102,
+|         name:"Rahul",
+|         age:28,
+|         department:"HR",
+|         designation:"Manager",
+|         salary:75000,
+|         city:"Ghaziabad"
+|     },
+|     {
+|         employeeId:103,
+|         name:"Priya",
+|         age:30,
+|         department:"IT",
+|         designation:"Manager",
+|         salary:90000,
+|         city:"Noida"
+|     },
+|     {
+|         employeeId:104,
+|         name:"Ankit",
+|         age:24,
+|         department:"Finance",
+|         designation:"Accountant",
+|         salary:40000,
+|         city:"Delhi"
+|     },
+|     {
+|         employeeId:105,
+|         name:"Neha",
+|         age:32,
+|         department:"IT",
+|         designation:"Developer",
+|         salary:65000,
+|         city:"Noida"
+|     },
+|     {
+|         employeeId:106,
+|         name:"Sahil",
+|         age:27,
+|         department:"HR",
+|         designation:"Recruiter",
+|         salary:35000,
+|         city:"Ghaziabad"
+|     },
+|     {
+|         employeeId:107,
+|         name:"Arjun",
+|         age:35,
+|         department:"Finance",
+|         designation:"Manager",
+|         salary:85000,
+|         city:"Delhi"
+|     },
+|     {
+|         employeeId:108,
+|         name:"Karan",
+|         age:22,
+|         department:"IT",
+|         designation:"Intern",
+|         salary:18000,
+|         city:"Noida"
+|     },
+|     {
+|         employeeId:109,
+|         name:"Simran",
+|         age:29,
+|         department:"Marketing",
+|         designation:"Executive",
+|         salary:50000,
+|         city:"Delhi"
+|     },
+|     {
+|         employeeId:110,
+|         name:"Anjali",
+|         age:26,
+|         department:"Marketing",
+|         designation:"Manager",
+|         salary:70000,
+|         city:"Ghaziabad"
+|     }
+| ])
+switched to db CompanyDB
+CompanyDB> db.Employees.find()
+
+CompanyDB> db.Employees.find()
+
+CompanyDB> db.Employees.insertMany([
+|     {
+|         employeeId:101,
+|         name:"Amit",
+|         age:25,
+|         department:"IT",
+|         designation:"Developer",
+|         salary:60000,
+|         city:"Delhi"
+|     },
+|     {
+|         employeeId:102,
+|         name:"Rahul",
+|         age:28,
+|         department:"HR",
+|         designation:"Manager",
+|         salary:75000,
+|         city:"Ghaziabad"
+|     },
+|     {
+|         employeeId:103,
+|         name:"Priya",
+|         age:30,
+|         department:"IT",
+|         designation:"Manager",
+|         salary:90000,
+|         city:"Noida"
+|     },
+|     {
+|         employeeId:104,
+|         name:"Ankit",
+|         age:24,
+|         department:"Finance",
+|         designation:"Accountant",
+|         salary:40000,
+|         city:"Delhi"
+|     },
+|     {
+|         employeeId:105,
+|         name:"Neha",
+|         age:32,
+|         department:"IT",
+|         designation:"Developer",
+|         salary:65000,
+|         city:"Noida"
+|     },
+|     {
+|         employeeId:106,
+|         name:"Sahil",
+|         age:27,
+|         department:"HR",
+|         designation:"Recruiter",
+|         salary:35000,
+|         city:"Ghaziabad"
+|     },
+|     {
+|         employeeId:107,
+|         name:"Arjun",
+|         age:35,
+|         department:"Finance",
+|         designation:"Manager",
+|         salary:85000,
+|         city:"Delhi"
+|     },
+|     {
+|         employeeId:108,
+|         name:"Karan",
+|         age:22,
+|         department:"IT",
+|         designation:"Intern",
+|         salary:18000,
+|         city:"Noida"
+|     },
+|     {
+|         employeeId:109,
+|         name:"Simran",
+|         age:29,
+|         department:"Marketing",
+|         designation:"Executive",
+|         salary:50000,
+|         city:"Delhi"
+|     },
+|     {
+|         employeeId:110,
+|         name:"Anjali",
+|         age:26,
+|         department:"Marketing",
+|         designation:"Manager",
+|         salary:70000,
+|         city:"Ghaziabad"
+|     }
+| ])
+{
+  acknowledged: true,
+  insertedIds: {
+    '0': ObjectId('6b177ce8ad659a2b67ac61d3'),
+    '1': ObjectId('6b177ce8ad659a2b67ac61d4'),
+    '2': ObjectId('6b177ce8ad659a2b67ac61d5'),
+    '3': ObjectId('6b177ce8ad659a2b67ac61d6'),
+    '4': ObjectId('6b177ce8ad659a2b67ac61d7'),
+    '5': ObjectId('6b177ce8ad659a2b67ac61d8'),
+    '6': ObjectId('6b177ce8ad659a2b67ac61d9'),
+    '7': ObjectId('6b177ce8ad659a2b67ac61da'),
+    '8': ObjectId('6b177ce8ad659a2b67ac61db'),
+    '9': ObjectId('6b177ce8ad659a2b67ac61dc')
+  }
+}
+CompanyDB> db.Employees.find()
+[
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d3'),
+    employeeId: 101,
+    name: 'Amit',
+    age: 25,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 60000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d4'),
+    employeeId: 102,
+    name: 'Rahul',
+    age: 28,
+    department: 'HR',
+    designation: 'Manager',
+    salary: 75000,
+    city: 'Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d5'),
+    employeeId: 103,
+    name: 'Priya',
+    age: 30,
+    department: 'IT',
+    designation: 'Manager',
+    salary: 90000,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d6'),
+    employeeId: 104,
+    name: 'Ankit',
+    age: 24,
+    department: 'Finance',
+    designation: 'Accountant',
+    salary: 40000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d7'),
+    employeeId: 105,
+    name: 'Neha',
+    age: 32,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 65000,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d8'),
+    employeeId: 106,
+    name: 'Sahil',
+    age: 27,
+    department: 'HR',
+    designation: 'Recruiter',
+    salary: 35000,
+    city: 'Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d9'),
+    employeeId: 107,
+    name: 'Arjun',
+    age: 35,
+    department: 'Finance',
+    designation: 'Manager',
+    salary: 85000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61da'),
+    employeeId: 108,
+    name: 'Karan',
+    age: 22,
+    department: 'IT',
+    designation: 'Intern',
+    salary: 18000,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61db'),
+    employeeId: 109,
+    name: 'Simran',
+    age: 29,
+    department: 'Marketing',
+    designation: 'Executive',
+    salary: 50000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61dc'),
+    employeeId: 110,
+    name: 'Anjali',
+    age: 26,
+    department: 'Marketing',
+    designation: 'Manager',
+    salary: 70000,
+    city: 'Ghaziabad'
+  }
+]
+CompanyDB> db.Employees.find({department:"IT"})
+[
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d3'),
+    employeeId: 101,
+    name: 'Amit',
+    age: 25,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 60000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d5'),
+    employeeId: 103,
+    name: 'Priya',
+    age: 30,
+    department: 'IT',
+    designation: 'Manager',
+    salary: 90000,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d7'),
+    employeeId: 105,
+    name: 'Neha',
+    age: 32,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 65000,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61da'),
+    employeeId: 108,
+    name: 'Karan',
+    age: 22,
+    department: 'IT',
+    designation: 'Intern',
+    salary: 18000,
+    city: 'Noida'
+  }
+]
+CompanyDB> db.Employees.find({salary:{$gt:50000}})
+[
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d3'),
+    employeeId: 101,
+    name: 'Amit',
+    age: 25,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 60000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d4'),
+    employeeId: 102,
+    name: 'Rahul',
+    age: 28,
+    department: 'HR',
+    designation: 'Manager',
+    salary: 75000,
+    city: 'Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d5'),
+    employeeId: 103,
+    name: 'Priya',
+    age: 30,
+    department: 'IT',
+    designation: 'Manager',
+    salary: 90000,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d7'),
+    employeeId: 105,
+    name: 'Neha',
+    age: 32,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 65000,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d9'),
+    employeeId: 107,
+    name: 'Arjun',
+    age: 35,
+    department: 'Finance',
+    designation: 'Manager',
+    salary: 85000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61dc'),
+    employeeId: 110,
+    name: 'Anjali',
+    age: 26,
+    department: 'Marketing',
+    designation: 'Manager',
+    salary: 70000,
+    city: 'Ghaziabad'
+  }
+]
+CompanyDB> db.Employees.find({designation:"Manager"})
+[
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d4'),
+    employeeId: 102,
+    name: 'Rahul',
+    age: 28,
+    department: 'HR',
+    designation: 'Manager',
+    salary: 75000,
+    city: 'Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d5'),
+    employeeId: 103,
+    name: 'Priya',
+    age: 30,
+    department: 'IT',
+    designation: 'Manager',
+    salary: 90000,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d9'),
+    employeeId: 107,
+    name: 'Arjun',
+    age: 35,
+    department: 'Finance',
+    designation: 'Manager',
+    salary: 85000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61dc'),
+    employeeId: 110,
+    name: 'Anjali',
+    age: 26,
+    department: 'Marketing',
+    designation: 'Manager',
+    salary: 70000,
+    city: 'Ghaziabad'
+  }
+]
+CompanyDB> db.Employees.updateOne(
+|     {employeeId:101},
+|     {$set:{salary:70000}}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.Employees.updateOne(
+|     {employeeId:101},
+|     {$set:{salary:70000}}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 0,
+  upsertedCount: 0
+}
+CompanyDB> db.Employees.updateOne(
+|     {employeeId:104},
+|     {$set:{department:"HR"}}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.Employees.updateOne(
+|     {employeeId:109},
+|     {$set:{designation:"Manager"}}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 1,
+  modifiedCount: 1,
+  upsertedCount: 0
+}
+CompanyDB> db.Employees.updateMany(
+|     {department:"IT"},
+|     {$mul:{salary:1.10}}
+| )
+{
+  acknowledged: true,
+  insertedId: null,
+  matchedCount: 4,
+  modifiedCount: 4,
+  upsertedCount: 0
+}
+CompanyDB> db.Employees.deleteOne({employeeId:110})
+{ acknowledged: true, deletedCount: 1 }
+CompanyDB> db.Employees.deleteMany({salary:{$lt:20000}})
+{ acknowledged: true, deletedCount: 1 }
+CompanyDB> db.Employees.deleteMany({department:"Marketing"})
+{ acknowledged: true, deletedCount: 1 }
+CompanyDB> db.Employees.find().sort({salary:-1})
+[
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d5'),
+    employeeId: 103,
+    name: 'Priya',
+    age: 30,
+    department: 'IT',
+    designation: 'Manager',
+    salary: 99000.00000000001,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d9'),
+    employeeId: 107,
+    name: 'Arjun',
+    age: 35,
+    department: 'Finance',
+    designation: 'Manager',
+    salary: 85000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d3'),
+    employeeId: 101,
+    name: 'Amit',
+    age: 25,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 77000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d4'),
+    employeeId: 102,
+    name: 'Rahul',
+    age: 28,
+    department: 'HR',
+    designation: 'Manager',
+    salary: 75000,
+    city: 'Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d7'),
+    employeeId: 105,
+    name: 'Neha',
+    age: 32,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 71500,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d6'),
+    employeeId: 104,
+    name: 'Ankit',
+    age: 24,
+    department: 'HR',
+    designation: 'Accountant',
+    salary: 40000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d8'),
+    employeeId: 106,
+    name: 'Sahil',
+    age: 27,
+    department: 'HR',
+    designation: 'Recruiter',
+    salary: 35000,
+    city: 'Ghaziabad'
+  }
+]
+CompanyDB> db.Employees.find().sort({salary:-1}).limit(5)
+[
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d5'),
+    employeeId: 103,
+    name: 'Priya',
+    age: 30,
+    department: 'IT',
+    designation: 'Manager',
+    salary: 99000.00000000001,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d9'),
+    employeeId: 107,
+    name: 'Arjun',
+    age: 35,
+    department: 'Finance',
+    designation: 'Manager',
+    salary: 85000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d3'),
+    employeeId: 101,
+    name: 'Amit',
+    age: 25,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 77000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d4'),
+    employeeId: 102,
+    name: 'Rahul',
+    age: 28,
+    department: 'HR',
+    designation: 'Manager',
+    salary: 75000,
+    city: 'Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d7'),
+    employeeId: 105,
+    name: 'Neha',
+    age: 32,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 71500,
+    city: 'Noida'
+  }
+]
+CompanyDB> db.Employees.find({
+|     age:{$gte:25,$lte:35}
+| })
+[
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d3'),
+    employeeId: 101,
+    name: 'Amit',
+    age: 25,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 77000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d4'),
+    employeeId: 102,
+    name: 'Rahul',
+    age: 28,
+    department: 'HR',
+    designation: 'Manager',
+    salary: 75000,
+    city: 'Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d5'),
+    employeeId: 103,
+    name: 'Priya',
+    age: 30,
+    department: 'IT',
+    designation: 'Manager',
+    salary: 99000.00000000001,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d7'),
+    employeeId: 105,
+    name: 'Neha',
+    age: 32,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 71500,
+    city: 'Noida'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d8'),
+    employeeId: 106,
+    name: 'Sahil',
+    age: 27,
+    department: 'HR',
+    designation: 'Recruiter',
+    salary: 35000,
+    city: 'Ghaziabad'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d9'),
+    employeeId: 107,
+    name: 'Arjun',
+    age: 35,
+    department: 'Finance',
+    designation: 'Manager',
+    salary: 85000,
+    city: 'Delhi'
+  }
+]
+CompanyDB> db.Employees.find({
+|     name:{$regex:"^A"}
+| })
+[
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d3'),
+    employeeId: 101,
+    name: 'Amit',
+    age: 25,
+    department: 'IT',
+    designation: 'Developer',
+    salary: 77000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d6'),
+    employeeId: 104,
+    name: 'Ankit',
+    age: 24,
+    department: 'HR',
+    designation: 'Accountant',
+    salary: 40000,
+    city: 'Delhi'
+  },
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d9'),
+    employeeId: 107,
+    name: 'Arjun',
+    age: 35,
+    department: 'Finance',
+    designation: 'Manager',
+    salary: 85000,
+    city: 'Delhi'
+  }
+]
+CompanyDB> db.Employees.aggregate([
+|     {
+|         $group:{
+|             _id:null,
+|             averageSalary:{$avg:"$salary"}
+|         }
+|     }
+| ])
+[ { _id: null, averageSalary: 68928.57142857143 } ]
+CompanyDB> db.Employees.aggregate([
+|     {$sort:{salary:-1}},
+|     {$limit:1}
+| ])
+[
+  {
+    _id: ObjectId('6b177ce8ad659a2b67ac61d5'),
+    employeeId: 103,
+    name: 'Priya',
+    age: 30,
+    department: 'IT',
+    designation: 'Manager',
+    salary: 99000.00000000001,
+    city: 'Noida'
+  }
+]
+CompanyDB> db.Employees.aggregate([
+|     {
+|         $group:{
+|             _id:"$department",
+|             totalEmployees:{$sum:1}
+|         }
+|     }
+| ])
+[
+  { _id: 'Finance', totalEmployees: 1 },
+  { _id: 'IT', totalEmployees: 3 },
+  { _id: 'HR', totalEmployees: 3 }
+]
+CompanyDB> db.Employees.aggregate([
+|     {
+|         $group:{
+|             _id:"$department",
+|             averageSalary:{$avg:"$salary"}
+|         }
+|     }
+| ])
+[
+  { _id: 'Finance', averageSalary: 85000 },
+  { _id: 'IT', averageSalary: 82500 },
+  { _id: 'HR', averageSalary: 50000 }
+]
+CompanyDB>
