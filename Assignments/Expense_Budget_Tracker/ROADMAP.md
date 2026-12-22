@@ -5,14 +5,14 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 
 ## Day 1 — Tuesday, 2026-12-22 (Backend Foundation & Auth)
 - [x] 1. Initialize Expense Budget Tracker workspace, gitignore, and README
-- [ ] 2. Initialize backend Node.js project with Express and Mongoose dependencies
-- [ ] 3. Add environment configuration template and app constants
-- [ ] 4. Configure MongoDB database connection helper
-- [ ] 5. Create Express server entry point and health check endpoint
-- [ ] 6. Add User Mongoose schema with password hashing
-- [ ] 7. Implement JWT authentication middleware and error handler
-- [ ] 8. Implement auth controller for register, login, and profile
-- [ ] 9. Add auth API routes and wire into Express app
+- [x] 2. Initialize backend Node.js project with Express and Mongoose dependencies
+- [x] 3. Add environment configuration template and app constants
+- [x] 4. Configure MongoDB database connection helper
+- [x] 5. Create Express server entry point and health check endpoint
+- [x] 6. Add User Mongoose schema with password hashing
+- [x] 7. Implement JWT authentication middleware and error handler
+- [x] 8. Implement auth controller for register, login, and profile
+- [x] 9. Add auth API routes and wire into Express app
 
 ## Day 2 — Wednesday, 2026-12-23 (Models, CRUD APIs & Analytics)
 - [ ] 10. Add Expense Mongoose schema with category and date indexing
