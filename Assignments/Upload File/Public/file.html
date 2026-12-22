@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>File Uploader</title>
+</head>
+<body>
+    <h1>Upload File here</h1>
+    <input type="file" id="fileInput" name="file" placeholder="Choose File:">
+    <button omclick="uploadFile()">Upload</button>
+
+    <script>
+        function uploadFile(){
+            const input=document.grtElementById('fileInput');
+            const data=new FormData();//Form data 
+            data.append('file,input.files[0]');
+            fetch('/upload',{
+                method:'POST',
+                body:data
+            }).then(res=>ress.text()).then(result=>{
+                alert(result);
+            })
+
+        }
+    </script>
+</body>
+</html>
