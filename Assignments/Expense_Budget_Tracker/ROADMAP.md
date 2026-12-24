@@ -21,7 +21,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 13. Implement expense controller with create and paginated list
 - [x] 14. Add expense filtering by category, type, search query, and date range
 - [x] 15. Implement expense update and delete endpoints with ownership check
-- [ ] 16. Implement budget CRUD controller and monthly spend aggregation
+- [x] 16. Implement budget CRUD controller and monthly spend aggregation
 - [ ] 17. Add analytics summary endpoint for charts and category breakdown
 - [ ] 18. Wire expense, budget, and analytics routes into Express app
 
