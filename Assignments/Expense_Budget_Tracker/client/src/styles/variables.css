@@ -1,0 +1,120 @@
+:root {
+  color-scheme: light dark;
+
+  /* Light & Dark token pairs */
+  --bg-canvas-light: #f5f7fb;
+  --bg-canvas-dark: #0b1120;
+  --bg-surface-light: #ffffff;
+  --bg-surface-dark: #111827;
+  --bg-subtle-light: #eef2f7;
+  --bg-subtle-dark: #1e293b;
+
+  --text-primary-light: #0f172a;
+  --text-primary-dark: #f1f5f9;
+  --text-secondary-light: #475569;
+  --text-secondary-dark: #94a3b8;
+
+  --border-default-light: #cbd5e1;
+  --border-default-dark: #334155;
+  --border-subtle-light: #e2e8f0;
+  --border-subtle-dark: #1e293b;
+
+  --brand-light: #0f766e;
+  --brand-dark: #2dd4bf;
+  --brand-hover-light: #115e59;
+  --brand-hover-dark: #5eead4;
+  --brand-contrast-light: #ffffff;
+  --brand-contrast-dark: #042f2e;
+  --brand-soft-light: #ccfbf1;
+  --brand-soft-dark: #134e4a;
+
+  --income-light: #15803d;
+  --income-dark: #4ade80;
+  --expense-light: #b91c1c;
+  --expense-dark: #f87171;
+  --warning-light: #b45309;
+  --warning-dark: #fbbf24;
+
+  --shadow-sm-light: 0 1px 2px rgb(15 23 42 / 0.06);
+  --shadow-sm-dark: 0 1px 2px rgb(0 0 0 / 0.35);
+  --shadow-md-light: 0 8px 24px rgb(15 23 42 / 0.08);
+  --shadow-md-dark: 0 8px 24px rgb(0 0 0 / 0.45);
+
+  /* Semantic defaults (light fallback) */
+  --bg-canvas: var(--bg-canvas-light);
+  --bg-surface: var(--bg-surface-light);
+  --bg-subtle: var(--bg-subtle-light);
+  --text-primary: var(--text-primary-light);
+  --text-secondary: var(--text-secondary-light);
+  --border-default: var(--border-default-light);
+  --border-subtle: var(--border-subtle-light);
+  --brand: var(--brand-light);
+  --brand-hover: var(--brand-hover-light);
+  --brand-contrast: var(--brand-contrast-light);
+  --brand-soft: var(--brand-soft-light);
+  --income: var(--income-light);
+  --expense: var(--expense-light);
+  --warning: var(--warning-light);
+  --shadow-sm: var(--shadow-sm-light);
+  --shadow-md: var(--shadow-md-light);
+
+  /* Typography & spacing scale */
+  --font-sans: "Inter", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", ui-monospace, monospace;
+  --radius-sm: 0.5rem;
+  --radius-md: 0.75rem;
+  --radius-lg: 1rem;
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+
+  --sidebar-width: 16rem;
+  --header-height: 4rem;
+
+  accent-color: var(--brand);
+  scrollbar-color: var(--border-default) transparent;
+}
+
+/* Fallback for browsers without light-dark() */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-canvas: var(--bg-canvas-dark);
+    --bg-surface: var(--bg-surface-dark);
+    --bg-subtle: var(--bg-subtle-dark);
+    --text-primary: var(--text-primary-dark);
+    --text-secondary: var(--text-secondary-dark);
+    --border-default: var(--border-default-dark);
+    --border-subtle: var(--border-subtle-dark);
+    --brand: var(--brand-dark);
+    --brand-hover: var(--brand-hover-dark);
+    --brand-contrast: var(--brand-contrast-dark);
+    --brand-soft: var(--brand-soft-dark);
+    --income: var(--income-dark);
+    --expense: var(--expense-dark);
+    --warning: var(--warning-dark);
+    --shadow-sm: var(--shadow-sm-dark);
+    --shadow-md: var(--shadow-md-dark);
+  }
+}
+
+@supports (color: light-dark(white, black)) {
+  :root {
+    --bg-canvas: light-dark(var(--bg-canvas-light), var(--bg-canvas-dark));
+    --bg-surface: light-dark(var(--bg-surface-light), var(--bg-surface-dark));
+    --bg-subtle: light-dark(var(--bg-subtle-light), var(--bg-subtle-dark));
+    --text-primary: light-dark(var(--text-primary-light), var(--text-primary-dark));
+    --text-secondary: light-dark(var(--text-secondary-light), var(--text-secondary-dark));
+    --border-default: light-dark(var(--border-default-light), var(--border-default-dark));
+    --border-subtle: light-dark(var(--border-subtle-light), var(--border-subtle-dark));
+    --brand: light-dark(var(--brand-light), var(--brand-dark));
+    --brand-hover: light-dark(var(--brand-hover-light), var(--brand-hover-dark));
+    --brand-contrast: light-dark(var(--brand-contrast-light), var(--brand-contrast-dark));
+    --brand-soft: light-dark(var(--brand-soft-light), var(--brand-soft-dark));
+    --income: light-dark(var(--income-light), var(--income-dark));
+    --expense: light-dark(var(--expense-light), var(--expense-dark));
+    --warning: light-dark(var(--warning-light), var(--warning-dark));
+  }
+}
