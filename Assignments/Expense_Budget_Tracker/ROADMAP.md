@@ -15,7 +15,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 9. Add auth API routes and wire into Express app
 
 ## Day 2 — Wednesday, 2026-12-23 (Models, CRUD APIs & Analytics)
-- [ ] 10. Add Expense Mongoose schema with category and date indexing
+- [x] 10. Add Expense Mongoose schema with category and date indexing
 - [ ] 11. Add Budget Mongoose schema for monthly category limits
 - [ ] 12. Add category defaults and input validation helpers
 - [ ] 13. Implement expense controller with create and paginated list
