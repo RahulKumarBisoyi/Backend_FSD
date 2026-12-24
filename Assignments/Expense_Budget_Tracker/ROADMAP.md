@@ -23,7 +23,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 15. Implement expense update and delete endpoints with ownership check
 - [x] 16. Implement budget CRUD controller and monthly spend aggregation
 - [x] 17. Add analytics summary endpoint for charts and category breakdown
-- [ ] 18. Wire expense, budget, and analytics routes into Express app
+- [x] 18. Wire expense, budget, and analytics routes into Express app
 
 ## Day 3 — Thursday, 2026-12-24 (CSV, Seeds, Backend Tests & React Setup)
 - [ ] 19. Add CSV export endpoint for filtered expenses
