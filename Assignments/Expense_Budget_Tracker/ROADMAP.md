@@ -26,7 +26,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 18. Wire expense, budget, and analytics routes into Express app
 
 ## Day 3 — Thursday, 2026-12-24 (CSV, Seeds, Backend Tests & React Setup)
-- [ ] 19. Add CSV export endpoint for filtered expenses
+- [x] 19. Add CSV export endpoint for filtered expenses
 - [ ] 20. Add database seed script for sample categories and demo transactions
 - [ ] 21. Add backend API unit and integration tests using Node test runner
 - [ ] 22. Initialize React Vite frontend project (`client/`)

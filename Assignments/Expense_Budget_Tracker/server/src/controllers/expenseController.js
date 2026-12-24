@@ -14,6 +14,7 @@ const {
   buildExpenseFilterQuery,
   buildExpenseSort,
 } = require("../utils/expenseQuery");
+const { formatExpensesCsv } = require("../utils/csvExport");
 
 async function createExpense(req, res, next) {
   try {
@@ -169,6 +170,26 @@ async function deleteExpense(req, res, next) {
   }
 }
 
+async function exportExpensesCsv(req, res, next) {
+  try {
+    const filter = buildExpenseFilterQuery(req.user._id, req.query);
+    const sort = buildExpenseSort(req.query);
+
+    const expenses = await Expense.find(filter).sort(sort).limit(5000).lean();
+    const csv = formatExpensesCsv(expenses);
+    const stamp = new Date().toISOString().slice(0, 10);
+
+    res.setHeader("Content-Type", "text/csv; charset=utf-8");
+    res.setHeader(
+      "Content-Disposition",
+      `attachment; filename="expenses-${stamp}.csv"`
+    );
+    return res.status(200).send(csv);
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   createExpense,
   getExpenses,
@@ -176,4 +197,5 @@ module.exports = {
   updateExpense,
   deleteExpense,
   getCategories,
+  exportExpensesCsv,
 };
