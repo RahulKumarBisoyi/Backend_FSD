@@ -110,9 +110,70 @@ function getCategories(req, res) {
   });
 }
 
+async function updateExpense(req, res, next) {
+  try {
+    const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ message: "Invalid transaction ID" });
+    }
+
+    const { valid, errors, data } = validateExpensePayload(req.body, {
+      partial: true,
+    });
+    if (!valid) {
+      return res.status(400).json({ message: errors.join(", ") });
+    }
+
+    if (Object.keys(data).length === 0) {
+      return res.status(400).json({ message: "No valid update fields provided" });
+    }
+
+    const expense = await Expense.findOneAndUpdate(
+      { _id: id, user: req.user._id },
+      { $set: data },
+      { new: true, runValidators: true }
+    );
+
+    if (!expense) {
+      return res.status(404).json({ message: "Transaction not found" });
+    }
+
+    return res.status(200).json({ expense });
+  } catch (error) {
+    return next(error);
+  }
+}
+
+async function deleteExpense(req, res, next) {
+  try {
+    const { id } = req.params;
+    if (!isValidObjectId(id)) {
+      return res.status(400).json({ message: "Invalid transaction ID" });
+    }
+
+    const deleted = await Expense.findOneAndDelete({
+      _id: id,
+      user: req.user._id,
+    });
+
+    if (!deleted) {
+      return res.status(404).json({ message: "Transaction not found" });
+    }
+
+    return res.status(200).json({
+      message: "Transaction deleted successfully",
+      id: deleted._id,
+    });
+  } catch (error) {
+    return next(error);
+  }
+}
+
 module.exports = {
   createExpense,
   getExpenses,
   getExpenseById,
+  updateExpense,
+  deleteExpense,
   getCategories,
 };
