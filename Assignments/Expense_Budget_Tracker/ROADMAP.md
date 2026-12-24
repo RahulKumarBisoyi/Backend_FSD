@@ -28,7 +28,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 ## Day 3 — Thursday, 2026-12-24 (CSV, Seeds, Backend Tests & React Setup)
 - [x] 19. Add CSV export endpoint for filtered expenses
 - [x] 20. Add database seed script for sample categories and demo transactions
-- [ ] 21. Add backend API unit and integration tests using Node test runner
+- [x] 21. Add backend API unit and integration tests using Node test runner
 - [ ] 22. Initialize React Vite frontend project (`client/`)
 - [ ] 23. Configure frontend styling theme, CSS variables, and responsive layout
 - [ ] 24. Add Axios API client with JWT token interceptor
