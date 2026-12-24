@@ -34,7 +34,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 24. Add Axios API client with JWT token interceptor
 - [x] 25. Implement AuthContext for login, register, and persistent session
 - [x] 26. Add ProtectedRoute wrapper and App router configuration
-- [ ] 27. Build responsive Navbar and Sidebar navigation shell
+- [x] 27. Build responsive Navbar and Sidebar navigation shell
 
 ## Day 4 — Friday, 2026-12-25 (Auth UI, Transactions & Filters)
 - [ ] 28. Build Login page with form validation and error feedback
