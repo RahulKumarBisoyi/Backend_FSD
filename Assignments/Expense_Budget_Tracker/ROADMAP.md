@@ -19,7 +19,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 11. Add Budget Mongoose schema for monthly category limits
 - [x] 12. Add category defaults and input validation helpers
 - [x] 13. Implement expense controller with create and paginated list
-- [ ] 14. Add expense filtering by category, type, search query, and date range
+- [x] 14. Add expense filtering by category, type, search query, and date range
 - [ ] 15. Implement expense update and delete endpoints with ownership check
 - [ ] 16. Implement budget CRUD controller and monthly spend aggregation
 - [ ] 17. Add analytics summary endpoint for charts and category breakdown

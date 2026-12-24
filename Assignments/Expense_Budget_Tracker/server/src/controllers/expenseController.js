@@ -10,6 +10,10 @@ const {
   parsePositiveInt,
   validateExpensePayload,
 } = require("../utils/validators");
+const {
+  buildExpenseFilterQuery,
+  buildExpenseSort,
+} = require("../utils/expenseQuery");
 
 async function createExpense(req, res, next) {
   try {
@@ -35,11 +39,12 @@ async function getExpenses(req, res, next) {
     const limit = parsePositiveInt(req.query.limit, 10, { min: 1, max: 100 });
     const skip = (page - 1) * limit;
 
-    const filter = { user: req.user._id };
+    const filter = buildExpenseFilterQuery(req.user._id, req.query);
+    const sort = buildExpenseSort(req.query);
 
     const [expenses, total, totalsAgg] = await Promise.all([
       Expense.find(filter)
-        .sort({ date: -1, createdAt: -1 })
+        .sort(sort)
         .skip(skip)
         .limit(limit)
         .lean(),
