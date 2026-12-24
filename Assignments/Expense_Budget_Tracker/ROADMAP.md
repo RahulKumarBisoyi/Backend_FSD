@@ -32,7 +32,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 22. Initialize React Vite frontend project (`client/`)
 - [x] 23. Configure frontend styling theme, CSS variables, and responsive layout
 - [x] 24. Add Axios API client with JWT token interceptor
-- [ ] 25. Implement AuthContext for login, register, and persistent session
+- [x] 25. Implement AuthContext for login, register, and persistent session
 - [ ] 26. Add ProtectedRoute wrapper and App router configuration
 - [ ] 27. Build responsive Navbar and Sidebar navigation shell
 
