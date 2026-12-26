@@ -5,6 +5,7 @@ import { useToast } from "../hooks/useToast";
 import { budgetService } from "../services/budgetService";
 import { expenseService } from "../services/expenseService";
 import BudgetProgressCard from "../components/BudgetProgressCard";
+import { EmptyState, LoadingSkeleton } from "../components/FeedbackStates";
 import { formatCurrency } from "../utils/formatters";
 
 const MONTH_OPTIONS = [
@@ -266,16 +267,13 @@ export default function BudgetsPage() {
       </form>
 
       {loading ? (
-        <div className="card" role="status" aria-live="polite">
-          Loading budgets...
-        </div>
+        <LoadingSkeleton label="Loading budgets..." rows={4} />
       ) : budgets.length === 0 ? (
-        <div className="card">
-          <p className="page-subtitle">
-            No budgets set for {MONTH_OPTIONS[month - 1]} {year}. Add a category
-            limit above to start tracking.
-          </p>
-        </div>
+        <EmptyState
+          icon={PiggyBank}
+          title={`No budgets for ${MONTH_OPTIONS[month - 1]} ${year}`}
+          description="Set a monthly category limit above to start tracking spending thresholds."
+        />
       ) : (
         <div className="card-grid">
           {budgets.map((budget) => (

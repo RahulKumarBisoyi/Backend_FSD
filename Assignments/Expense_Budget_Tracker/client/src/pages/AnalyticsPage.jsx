@@ -4,6 +4,7 @@ import { analyticsService } from "../services/analyticsService";
 import SummaryCards from "../components/SummaryCards";
 import CategoryDonutChart from "../components/CategoryDonutChart";
 import MonthlyTrendChart from "../components/MonthlyTrendChart";
+import { LoadingSkeleton } from "../components/FeedbackStates";
 
 const MONTH_OPTIONS = [
   "January",
@@ -123,9 +124,7 @@ export default function AnalyticsPage() {
       )}
 
       {loading ? (
-        <div className="card" role="status" aria-live="polite">
-          Loading analytics charts...
-        </div>
+        <LoadingSkeleton label="Loading analytics charts..." rows={5} />
       ) : (
         <>
           <SummaryCards overview={summary?.overview} currency={currency} />

@@ -5,6 +5,7 @@ import { analyticsService } from "../services/analyticsService";
 import SummaryCards from "../components/SummaryCards";
 import CategoryDonutChart from "../components/CategoryDonutChart";
 import MonthlyTrendChart from "../components/MonthlyTrendChart";
+import { LoadingSkeleton } from "../components/FeedbackStates";
 import { formatCurrency, formatDate } from "../utils/formatters";
 import "../styles/dashboard.css";
 
@@ -64,9 +65,7 @@ export default function DashboardPage() {
       )}
 
       {loading ? (
-        <div className="card" role="status" aria-live="polite">
-          Loading dashboard summary...
-        </div>
+        <LoadingSkeleton label="Loading dashboard summary..." rows={4} />
       ) : (
         <>
           <SummaryCards overview={summary?.overview} currency={currency} />

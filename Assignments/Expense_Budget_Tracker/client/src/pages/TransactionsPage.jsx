@@ -6,6 +6,7 @@ import { expenseService } from "../services/expenseService";
 import TransactionList from "../components/TransactionList";
 import TransactionModal from "../components/TransactionModal";
 import FilterBar from "../components/FilterBar";
+import { EmptyState, LoadingSkeleton } from "../components/FeedbackStates";
 
 const EMPTY_FILTERS = {
   search: "",
@@ -175,15 +176,25 @@ export default function TransactionsPage() {
       />
 
       {loading ? (
-        <div className="card" role="status" aria-live="polite">
-          Loading transactions...
-        </div>
+        <LoadingSkeleton label="Loading transactions..." rows={5} />
       ) : transactions.length === 0 ? (
-        <div className="card">
-          <p className="page-subtitle">
-            No transactions found. Add your first transaction to get started.
-          </p>
-        </div>
+        <EmptyState
+          title="No matching transactions"
+          description="Try adjusting your filters or add a new income or expense."
+          action={
+            <button
+              type="button"
+              className="btn btn--primary"
+              onClick={() => {
+                setEditingTx(null);
+                setModalOpen(true);
+              }}
+            >
+              <Plus size={18} aria-hidden="true" />
+              <span>Add Transaction</span>
+            </button>
+          }
+        />
       ) : (
         <TransactionList
           transactions={transactions}
