@@ -49,7 +49,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 
 ## Day 5 — Saturday, 2026-12-26 (Budgets, Charts & UX Polish)
 - [x] 37. Build monthly BudgetProgress card with over-budget warnings
-- [ ] 38. Build Budgets management page to set and edit category limits
+- [x] 38. Build Budgets management page to set and edit category limits
 - [ ] 39. Add Category Breakdown Donut chart component
 - [ ] 40. Add Monthly Spending vs Income trend bar chart
 - [ ] 41. Integrate interactive charts into Analytics Dashboard view
