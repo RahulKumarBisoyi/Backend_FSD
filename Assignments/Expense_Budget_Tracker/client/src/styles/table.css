@@ -1,0 +1,149 @@
+@layer components {
+  .table-wrapper {
+    container-type: inline-size;
+    overflow: auto;
+    max-inline-size: 100%;
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-surface);
+  }
+
+  .tx-table {
+    inline-size: 100%;
+    border-collapse: separate;
+    border-spacing: 0;
+    text-align: start;
+    font-size: 0.9375rem;
+  }
+
+  .tx-table caption {
+    text-align: start;
+    padding: var(--space-3) var(--space-4);
+    font-weight: 700;
+    border-block-end: 1px solid var(--border-subtle);
+  }
+
+  .tx-table thead th {
+    position: sticky;
+    inset-block-start: 0;
+    z-index: 1;
+    background-color: var(--bg-subtle);
+    color: var(--text-secondary);
+    font-size: 0.8125rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: var(--space-3) var(--space-4);
+    border-block-end: 1px solid var(--border-default);
+    white-space: nowrap;
+  }
+
+  .tx-table tbody td,
+  .tx-table tbody th {
+    padding: var(--space-3) var(--space-4);
+    border-block-end: 1px solid var(--border-subtle);
+    vertical-align: middle;
+    font-weight: 500;
+  }
+
+  .tx-table tbody tr:last-child td,
+  .tx-table tbody tr:last-child th {
+    border-block-end: 0;
+  }
+
+  .tx-table tbody tr:hover {
+    background-color: var(--bg-canvas);
+  }
+
+  .tx-title-cell {
+    font-weight: 600;
+    color: var(--text-primary);
+  }
+
+  .tx-notes {
+    display: block;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    color: var(--text-secondary);
+  }
+
+  .category-badge {
+    display: inline-flex;
+    align-items: center;
+    padding-block: 0.25rem;
+    padding-inline: 0.625rem;
+    border-radius: 999px;
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-subtle);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  .type-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.25rem;
+    padding-block: 0.25rem;
+    padding-inline: 0.5rem;
+    border-radius: var(--radius-sm);
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: capitalize;
+  }
+
+  .type-badge--income {
+    color: var(--income);
+    background-color: color-mix(in oklab, var(--income) 12%, transparent);
+  }
+
+  .type-badge--expense {
+    color: var(--expense);
+    background-color: color-mix(in oklab, var(--expense) 12%, transparent);
+  }
+
+  .tx-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-1);
+  }
+
+  @container (width < 44rem) {
+    .tx-table,
+    .tx-table thead,
+    .tx-table tbody,
+    .tx-table tr,
+    .tx-table th,
+    .tx-table td {
+      display: block;
+    }
+
+    .tx-table thead {
+      display: none;
+    }
+
+    .tx-table tbody tr {
+      padding: var(--space-3);
+      border-block-end: 1px solid var(--border-default);
+    }
+
+    .tx-table tbody th,
+    .tx-table tbody td {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-3);
+      padding-block: 0.375rem;
+      padding-inline: 0;
+      border: 0;
+    }
+
+    .tx-table tbody td::before {
+      content: attr(data-label);
+      font-size: 0.75rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      color: var(--text-secondary);
+    }
+  }
+}
