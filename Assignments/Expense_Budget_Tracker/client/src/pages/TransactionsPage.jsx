@@ -4,6 +4,25 @@ import { useAuth } from "../hooks/useAuth";
 import { expenseService } from "../services/expenseService";
 import TransactionList from "../components/TransactionList";
 import TransactionModal from "../components/TransactionModal";
+import FilterBar from "../components/FilterBar";
+
+const EMPTY_FILTERS = {
+  search: "",
+  type: "",
+  category: "",
+  startDate: "",
+  endDate: "",
+};
+
+function buildQueryParams(filters) {
+  const params = { page: 1, limit: 10 };
+  if (filters.search.trim()) params.search = filters.search.trim();
+  if (filters.type) params.type = filters.type;
+  if (filters.category) params.category = filters.category;
+  if (filters.startDate) params.startDate = filters.startDate;
+  if (filters.endDate) params.endDate = filters.endDate;
+  return params;
+}
 
 export default function TransactionsPage() {
   const { user } = useAuth();
@@ -11,6 +30,7 @@ export default function TransactionsPage() {
 
   const [transactions, setTransactions] = useState([]);
   const [categories, setCategories] = useState(null);
+  const [filters, setFilters] = useState(EMPTY_FILTERS);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
@@ -20,14 +40,14 @@ export default function TransactionsPage() {
     setLoading(true);
     setError("");
     try {
-      const data = await expenseService.list({ page: 1, limit: 10 });
+      const data = await expenseService.list(buildQueryParams(filters));
       setTransactions(data.expenses || []);
     } catch (err) {
       setError(err.message || "Failed to load transactions.");
     } finally {
       setLoading(false);
     }
-  }, []);
+  }, [filters]);
 
   useEffect(() => {
     loadTransactions();
@@ -84,6 +104,13 @@ export default function TransactionsPage() {
           {error}
         </div>
       )}
+
+      <FilterBar
+        filters={filters}
+        categories={categories?.allCategories || []}
+        onApply={(next) => setFilters(next)}
+        onReset={() => setFilters(EMPTY_FILTERS)}
+      />
 
       {loading ? (
         <div className="card" role="status" aria-live="polite">

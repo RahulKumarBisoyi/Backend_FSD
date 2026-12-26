@@ -42,7 +42,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 30. Build Dashboard summary cards for income, expenses, and balance
 - [x] 31. Build Add and Edit Transaction modal form component
 - [x] 32. Build TransactionList table with category badges and actions
-- [ ] 33. Add multi-criteria FilterBar for search, type, category, and date range
+- [x] 33. Add multi-criteria FilterBar for search, type, category, and date range
 - [ ] 34. Add pagination and sorting controls to TransactionList
 - [ ] 35. Connect CSV export download button on Transactions view
 - [ ] 36. Add Toast notification system for user feedback
