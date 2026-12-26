@@ -55,7 +55,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 41. Integrate interactive charts into Analytics Dashboard view
 - [x] 42. Add Profile and currency/preferences view
 - [x] 43. Add empty states, loading skeletons, and 404 fallback page
-- [ ] 44. Improve mobile responsiveness and keyboard accessibility
+- [x] 44. Improve mobile responsiveness and keyboard accessibility
 - [ ] 45. Run frontend production build and fix lint/UI edge cases
 
 ## Day 6 — Sunday, 2026-12-27 (Deployment Config, Verification & Final Docs)

@@ -1,16 +1,29 @@
 import { useEffect, useId, useRef, useState } from "react";
-import { Outlet } from "react-router-dom";
+import { Outlet, useLocation } from "react-router-dom";
 import { LogOut, X } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import Navbar from "./Navbar";
 import Sidebar, { BrandMark, NavMenuList } from "./Sidebar";
 import "../styles/navigation.css";
 
+const ROUTE_TITLES = {
+  "/": "Dashboard — LedgerFlow",
+  "/transactions": "Transactions — LedgerFlow",
+  "/budgets": "Budgets — LedgerFlow",
+  "/analytics": "Analytics — LedgerFlow",
+  "/profile": "Profile — LedgerFlow",
+};
+
 export default function Layout() {
   const { user, logout } = useAuth();
+  const location = useLocation();
   const drawerId = useId();
   const dialogRef = useRef(null);
   const [isDrawerOpen, setIsDrawerOpen] = useState(false);
+
+  useEffect(() => {
+    document.title = ROUTE_TITLES[location.pathname] || "LedgerFlow";
+  }, [location.pathname]);
 
   const openDrawer = () => {
     const dialog = dialogRef.current;

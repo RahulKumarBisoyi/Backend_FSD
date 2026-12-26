@@ -163,4 +163,17 @@
   .btn--danger:hover:not(:disabled) {
     filter: brightness(0.92);
   }
+
+  @media (pointer: coarse) {
+    .field__input,
+    .field__select,
+    .btn {
+      min-block-size: 3rem;
+    }
+
+    .btn--icon {
+      min-inline-size: 2.75rem;
+      min-block-size: 2.75rem;
+    }
+  }
 }

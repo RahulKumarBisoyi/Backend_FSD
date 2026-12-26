@@ -4,6 +4,7 @@
   html {
     box-sizing: border-box;
     -webkit-text-size-adjust: 100%;
+    scroll-padding-block-start: calc(var(--header-height) + 1rem);
   }
 
   body {
