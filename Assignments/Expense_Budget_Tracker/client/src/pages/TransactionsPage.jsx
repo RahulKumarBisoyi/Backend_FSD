@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useState } from "react";
-import { Plus } from "lucide-react";
+import { Download, Plus } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
 import { expenseService } from "../services/expenseService";
 import TransactionList from "../components/TransactionList";
@@ -37,6 +37,7 @@ export default function TransactionsPage() {
   const [sortBy, setSortBy] = useState("date");
   const [sortOrder, setSortOrder] = useState("desc");
   const [loading, setLoading] = useState(true);
+  const [exporting, setExporting] = useState(false);
   const [error, setError] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
   const [editingTx, setEditingTx] = useState(null);
@@ -83,6 +84,35 @@ export default function TransactionsPage() {
     }
   };
 
+  const handleExportCsv = async () => {
+    setExporting(true);
+    setError("");
+    try {
+      const params = buildQueryParams(filters, {
+        page: 1,
+        limit: 5000,
+        sortBy,
+        sortOrder,
+      });
+      delete params.page;
+      delete params.limit;
+
+      const blob = await expenseService.exportCsv(params);
+      const url = URL.createObjectURL(blob);
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `expenses-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      URL.revokeObjectURL(url);
+    } catch (err) {
+      setError(err.message || "Failed to export CSV.");
+    } finally {
+      setExporting(false);
+    }
+  };
+
   return (
     <section className="page-container" aria-labelledby="transactions-heading">
       <header className="page-header">
@@ -94,17 +124,28 @@ export default function TransactionsPage() {
             Track, filter, edit, and export your income and expenses.
           </p>
         </div>
-        <button
-          type="button"
-          className="btn btn--primary"
-          onClick={() => {
-            setEditingTx(null);
-            setModalOpen(true);
-          }}
-        >
-          <Plus size={18} aria-hidden="true" />
-          <span>Add Transaction</span>
-        </button>
+        <div className="form-actions">
+          <button
+            type="button"
+            className="btn"
+            disabled={exporting || transactions.length === 0}
+            onClick={handleExportCsv}
+          >
+            <Download size={18} aria-hidden="true" />
+            <span>{exporting ? "Exporting..." : "Export CSV"}</span>
+          </button>
+          <button
+            type="button"
+            className="btn btn--primary"
+            onClick={() => {
+              setEditingTx(null);
+              setModalOpen(true);
+            }}
+          >
+            <Plus size={18} aria-hidden="true" />
+            <span>Add Transaction</span>
+          </button>
+        </div>
       </header>
 
       {error && (
