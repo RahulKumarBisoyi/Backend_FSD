@@ -14,8 +14,8 @@ const EMPTY_FILTERS = {
   endDate: "",
 };
 
-function buildQueryParams(filters) {
-  const params = { page: 1, limit: 10 };
+function buildQueryParams(filters, { page, limit, sortBy, sortOrder }) {
+  const params = { page, limit, sortBy, sortOrder };
   if (filters.search.trim()) params.search = filters.search.trim();
   if (filters.type) params.type = filters.type;
   if (filters.category) params.category = filters.category;
@@ -29,8 +29,13 @@ export default function TransactionsPage() {
   const currency = user?.currency || "INR";
 
   const [transactions, setTransactions] = useState([]);
+  const [pagination, setPagination] = useState(null);
   const [categories, setCategories] = useState(null);
   const [filters, setFilters] = useState(EMPTY_FILTERS);
+  const [page, setPage] = useState(1);
+  const [limit, setLimit] = useState(10);
+  const [sortBy, setSortBy] = useState("date");
+  const [sortOrder, setSortOrder] = useState("desc");
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState("");
   const [modalOpen, setModalOpen] = useState(false);
@@ -40,14 +45,17 @@ export default function TransactionsPage() {
     setLoading(true);
     setError("");
     try {
-      const data = await expenseService.list(buildQueryParams(filters));
+      const data = await expenseService.list(
+        buildQueryParams(filters, { page, limit, sortBy, sortOrder })
+      );
       setTransactions(data.expenses || []);
+      setPagination(data.pagination || null);
     } catch (err) {
       setError(err.message || "Failed to load transactions.");
     } finally {
       setLoading(false);
     }
-  }, [filters]);
+  }, [filters, page, limit, sortBy, sortOrder]);
 
   useEffect(() => {
     loadTransactions();
@@ -108,8 +116,14 @@ export default function TransactionsPage() {
       <FilterBar
         filters={filters}
         categories={categories?.allCategories || []}
-        onApply={(next) => setFilters(next)}
-        onReset={() => setFilters(EMPTY_FILTERS)}
+        onApply={(next) => {
+          setPage(1);
+          setFilters(next);
+        }}
+        onReset={() => {
+          setPage(1);
+          setFilters(EMPTY_FILTERS);
+        }}
       />
 
       {loading ? (
@@ -126,6 +140,23 @@ export default function TransactionsPage() {
         <TransactionList
           transactions={transactions}
           currency={currency}
+          sortBy={sortBy}
+          sortOrder={sortOrder}
+          pagination={pagination}
+          onSort={(field) => {
+            setPage(1);
+            if (sortBy === field) {
+              setSortOrder((prev) => (prev === "asc" ? "desc" : "asc"));
+            } else {
+              setSortBy(field);
+              setSortOrder("desc");
+            }
+          }}
+          onPageChange={setPage}
+          onLimitChange={(nextLimit) => {
+            setPage(1);
+            setLimit(nextLimit);
+          }}
           onEdit={(tx) => {
             setEditingTx(tx);
             setModalOpen(true);
