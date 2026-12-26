@@ -51,7 +51,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 37. Build monthly BudgetProgress card with over-budget warnings
 - [x] 38. Build Budgets management page to set and edit category limits
 - [x] 39. Add Category Breakdown Donut chart component
-- [ ] 40. Add Monthly Spending vs Income trend bar chart
+- [x] 40. Add Monthly Spending vs Income trend bar chart
 - [ ] 41. Integrate interactive charts into Analytics Dashboard view
 - [ ] 42. Add Profile and currency/preferences view
 - [ ] 43. Add empty states, loading skeletons, and 404 fallback page
