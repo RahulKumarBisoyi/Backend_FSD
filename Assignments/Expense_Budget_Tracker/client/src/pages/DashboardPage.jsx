@@ -3,6 +3,8 @@ import { Link } from "react-router-dom";
 import { useAuth } from "../hooks/useAuth";
 import { analyticsService } from "../services/analyticsService";
 import SummaryCards from "../components/SummaryCards";
+import CategoryDonutChart from "../components/CategoryDonutChart";
+import MonthlyTrendChart from "../components/MonthlyTrendChart";
 import { formatCurrency, formatDate } from "../utils/formatters";
 import "../styles/dashboard.css";
 
@@ -68,6 +70,23 @@ export default function DashboardPage() {
       ) : (
         <>
           <SummaryCards overview={summary?.overview} currency={currency} />
+
+          <div
+            style={{
+              display: "grid",
+              gap: "var(--space-4)",
+              gridTemplateColumns: "repeat(auto-fit, minmax(20rem, 1fr))",
+            }}
+          >
+            <CategoryDonutChart
+              data={summary?.categoryBreakdown || []}
+              currency={currency}
+            />
+            <MonthlyTrendChart
+              data={summary?.monthlyTrend || []}
+              currency={currency}
+            />
+          </div>
 
           <section className="card" aria-labelledby="recent-heading">
             <header className="page-header" style={{ marginBlockEnd: "1rem" }}>
