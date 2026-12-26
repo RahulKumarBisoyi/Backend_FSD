@@ -39,7 +39,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 ## Day 4 — Friday, 2026-12-25 (Auth UI, Transactions & Filters)
 - [x] 28. Build Login page with form validation and error feedback
 - [x] 29. Build Register page with password confirmation and feedback
-- [ ] 30. Build Dashboard summary cards for income, expenses, and balance
+- [x] 30. Build Dashboard summary cards for income, expenses, and balance
 - [ ] 31. Build Add and Edit Transaction modal form component
 - [ ] 32. Build TransactionList table with category badges and actions
 - [ ] 33. Add multi-criteria FilterBar for search, type, category, and date range
