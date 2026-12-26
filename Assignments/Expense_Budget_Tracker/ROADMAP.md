@@ -40,7 +40,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 28. Build Login page with form validation and error feedback
 - [x] 29. Build Register page with password confirmation and feedback
 - [x] 30. Build Dashboard summary cards for income, expenses, and balance
-- [ ] 31. Build Add and Edit Transaction modal form component
+- [x] 31. Build Add and Edit Transaction modal form component
 - [ ] 32. Build TransactionList table with category badges and actions
 - [ ] 33. Add multi-criteria FilterBar for search, type, category, and date range
 - [ ] 34. Add pagination and sorting controls to TransactionList

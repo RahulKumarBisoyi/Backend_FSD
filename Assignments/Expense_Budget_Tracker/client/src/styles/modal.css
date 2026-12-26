@@ -1,0 +1,81 @@
+@layer components {
+  .modal-dialog {
+    margin: auto;
+    padding: 0;
+    border: 1px solid var(--border-default);
+    border-radius: var(--radius-lg);
+    inline-size: min(34rem, calc(100dvw - 2rem));
+    max-block-size: calc(100dvh - 2rem);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-md);
+  }
+
+  .modal-dialog:modal {
+    overscroll-behavior: contain;
+  }
+
+  .modal-dialog::backdrop {
+    background-color: rgb(15 23 42 / 0.55);
+    overflow: hidden;
+    overscroll-behavior: contain;
+  }
+
+  .modal-dialog__body {
+    padding: var(--space-5);
+    display: grid;
+    gap: var(--space-4);
+  }
+
+  .modal-dialog__header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+  }
+
+  .modal-dialog__title {
+    font-size: 1.25rem;
+    font-weight: 700;
+  }
+
+  .type-switch {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: var(--space-2);
+    padding: 0.25rem;
+    border-radius: var(--radius-sm);
+    background-color: var(--bg-subtle);
+    border: 1px solid var(--border-subtle);
+  }
+
+  .type-switch__option {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-block-size: 2.5rem;
+    border-radius: calc(var(--radius-sm) - 2px);
+    font-weight: 600;
+    font-size: 0.875rem;
+    cursor: pointer;
+    position: relative;
+  }
+
+  .type-switch__option input {
+    position: absolute;
+    opacity: 0;
+    inline-size: 1px;
+    block-size: 1px;
+  }
+
+  .type-switch__option:has(input:checked) {
+    background-color: var(--bg-surface);
+    color: var(--brand);
+    box-shadow: var(--shadow-sm);
+  }
+
+  .type-switch__option:has(input:focus-visible) {
+    outline: 2px solid var(--brand);
+    outline-offset: 2px;
+  }
+}
