@@ -37,7 +37,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 27. Build responsive Navbar and Sidebar navigation shell
 
 ## Day 4 — Friday, 2026-12-25 (Auth UI, Transactions & Filters)
-- [ ] 28. Build Login page with form validation and error feedback
+- [x] 28. Build Login page with form validation and error feedback
 - [ ] 29. Build Register page with password confirmation and feedback
 - [ ] 30. Build Dashboard summary cards for income, expenses, and balance
 - [ ] 31. Build Add and Edit Transaction modal form component
