@@ -45,7 +45,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 33. Add multi-criteria FilterBar for search, type, category, and date range
 - [x] 34. Add pagination and sorting controls to TransactionList
 - [x] 35. Connect CSV export download button on Transactions view
-- [ ] 36. Add Toast notification system for user feedback
+- [x] 36. Add Toast notification system for user feedback
 
 ## Day 5 — Saturday, 2026-12-26 (Budgets, Charts & UX Polish)
 - [ ] 37. Build monthly BudgetProgress card with over-budget warnings

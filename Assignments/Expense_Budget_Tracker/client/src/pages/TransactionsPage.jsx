@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useState } from "react";
 import { Download, Plus } from "lucide-react";
 import { useAuth } from "../hooks/useAuth";
+import { useToast } from "../hooks/useToast";
 import { expenseService } from "../services/expenseService";
 import TransactionList from "../components/TransactionList";
 import TransactionModal from "../components/TransactionModal";
@@ -26,6 +27,7 @@ function buildQueryParams(filters, { page, limit, sortBy, sortOrder }) {
 
 export default function TransactionsPage() {
   const { user } = useAuth();
+  const toast = useToast();
   const currency = user?.currency || "INR";
 
   const [transactions, setTransactions] = useState([]);
@@ -69,8 +71,10 @@ export default function TransactionsPage() {
   const handleSave = async (payload, id) => {
     if (id) {
       await expenseService.update(id, payload);
+      toast.success("Transaction updated.");
     } else {
       await expenseService.create(payload);
+      toast.success("Transaction added.");
     }
     await loadTransactions();
   };
@@ -78,9 +82,12 @@ export default function TransactionsPage() {
   const handleDelete = async (tx) => {
     try {
       await expenseService.remove(tx._id);
+      toast.success(`Deleted "${tx.title}".`);
       await loadTransactions();
     } catch (err) {
-      setError(err.message || "Failed to delete transaction.");
+      const msg = err.message || "Failed to delete transaction.";
+      setError(msg);
+      toast.error(msg);
     }
   };
 

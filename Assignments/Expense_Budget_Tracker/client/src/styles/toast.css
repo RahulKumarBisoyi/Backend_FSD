@@ -1,0 +1,84 @@
+@layer components {
+  .toast-region {
+    position: fixed;
+    inset-block-end: var(--space-4);
+    inset-inline-end: var(--space-4);
+    z-index: 60;
+    display: grid;
+    gap: var(--space-2);
+    inline-size: min(24rem, calc(100dvw - 2rem));
+    pointer-events: none;
+  }
+
+  .toast-card {
+    pointer-events: auto;
+    display: flex;
+    align-items: flex-start;
+    gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    border-radius: var(--radius-md);
+    border: 1px solid var(--border-default);
+    background-color: var(--bg-surface);
+    color: var(--text-primary);
+    box-shadow: var(--shadow-md);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .toast-card--success {
+    border-inline-start: 4px solid var(--income);
+  }
+
+  .toast-card--error {
+    border-inline-start: 4px solid var(--expense);
+  }
+
+  .toast-card--info {
+    border-inline-start: 4px solid var(--brand);
+  }
+
+  .toast-card__icon {
+    flex-shrink: 0;
+    margin-block-start: 0.125rem;
+  }
+
+  .toast-card__icon--success {
+    color: var(--income);
+  }
+
+  .toast-card__icon--error {
+    color: var(--expense);
+  }
+
+  .toast-card__icon--info {
+    color: var(--brand);
+  }
+
+  .toast-card__message {
+    flex: 1;
+    min-inline-size: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .toast-card {
+      animation: toast-slide-in 180ms ease-out;
+    }
+  }
+
+  @keyframes toast-slide-in {
+    from {
+      opacity: 0;
+      translate: 0 0.5rem;
+    }
+    to {
+      opacity: 1;
+      translate: 0 0;
+    }
+  }
+
+  @media (forced-colors: active) {
+    .toast-card {
+      border: 2px solid CanvasText;
+    }
+  }
+}
