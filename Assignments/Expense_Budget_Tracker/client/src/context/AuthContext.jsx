@@ -1,5 +1,4 @@
 import {
-  createContext,
   useCallback,
   useEffect,
   useMemo,
@@ -7,8 +6,7 @@ import {
 } from "react";
 import { TOKEN_STORAGE_KEY, setUnauthorizedHandler } from "../services/api";
 import { authService } from "../services/authService";
-
-export const AuthContext = createContext(null);
+import { AuthContext } from "./authContextValue";
 
 export function AuthProvider({ children }) {
   const [token, setToken] = useState(() =>

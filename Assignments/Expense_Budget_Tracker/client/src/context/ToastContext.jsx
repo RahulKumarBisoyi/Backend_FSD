@@ -1,5 +1,4 @@
 import {
-  createContext,
   useCallback,
   useEffect,
   useMemo,
@@ -7,9 +6,8 @@ import {
   useState,
 } from "react";
 import { AlertCircle, CheckCircle2, Info, X } from "lucide-react";
+import { ToastContext } from "./toastContextValue";
 import "../styles/toast.css";
-
-export const ToastContext = createContext(null);
 
 function ToastItem({ toast, onDismiss }) {
   const timerRef = useRef(null);
