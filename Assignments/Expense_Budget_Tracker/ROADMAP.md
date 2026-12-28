@@ -64,7 +64,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 48. Add Vercel SPA rewrite configuration for frontend
 - [x] 49. Add CORS and security headers hardening for production
 - [x] 50. Add root convenience scripts for running client and server together
-- [ ] 51. Verify backend tests and full frontend production build
+- [x] 51. Verify backend tests and full frontend production build
 - [ ] 52. Add API endpoint documentation table to README.md
 - [ ] 53. Add hosting instructions and Live Deployment Link section to README.md
 - [ ] 54. Final project review and mark ROADMAP checklist complete
