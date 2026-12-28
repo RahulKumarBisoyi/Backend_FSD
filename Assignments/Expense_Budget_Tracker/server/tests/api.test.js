@@ -49,11 +49,14 @@ describe("API Integration Tests", () => {
     t.mock.restoreAll();
   });
 
-  it("GET /api/health returns 200 status ok", async () => {
+  it("GET /api/health returns 200 status ok and security headers", async () => {
     const res = await fetch(`${baseUrl}/api/health`);
     const body = await res.json();
     assert.equal(res.status, 200);
     assert.equal(body.status, "ok");
+    assert.equal(res.headers.get("x-content-type-options"), "nosniff");
+    assert.equal(res.headers.get("x-frame-options"), "DENY");
+    assert.equal(res.headers.get("x-powered-by"), null);
   });
 
   it("returns 404 JSON for unknown routes", async () => {

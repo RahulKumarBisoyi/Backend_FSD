@@ -62,7 +62,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 46. Add Express static serving option for unified deployment
 - [x] 47. Add Render deployment blueprint (`render.yaml`)
 - [x] 48. Add Vercel SPA rewrite configuration for frontend
-- [ ] 49. Add CORS and security headers hardening for production
+- [x] 49. Add CORS and security headers hardening for production
 - [ ] 50. Add root convenience scripts for running client and server together
 - [ ] 51. Verify backend tests and full frontend production build
 - [ ] 52. Add API endpoint documentation table to README.md
