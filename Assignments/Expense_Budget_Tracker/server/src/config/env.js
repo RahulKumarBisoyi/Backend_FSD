@@ -9,6 +9,7 @@ const env = {
   jwtSecret: process.env.JWT_SECRET || "dev_jwt_secret_change_in_production",
   jwtExpiresIn: process.env.JWT_EXPIRES_IN || "7d",
   clientUrl: process.env.CLIENT_URL || "http://localhost:5173",
+  serveClient: process.env.SERVE_CLIENT === "true",
 };
 
 module.exports = env;

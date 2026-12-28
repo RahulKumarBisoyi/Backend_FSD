@@ -59,7 +59,7 @@ Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `m
 - [x] 45. Run frontend production build and fix lint/UI edge cases
 
 ## Day 6 — Sunday, 2026-12-27 (Deployment Config, Verification & Final Docs)
-- [ ] 46. Add Express static serving option for unified deployment
+- [x] 46. Add Express static serving option for unified deployment
 - [ ] 47. Add Render deployment blueprint (`render.yaml`)
 - [ ] 48. Add Vercel SPA rewrite configuration for frontend
 - [ ] 49. Add CORS and security headers hardening for production
