@@ -45,3 +45,45 @@ All `/api/expenses`, `/api/budgets`, `/api/analytics`, and `/api/auth/me` routes
 | `PUT` / `PATCH` | `/api/budgets/:id` | Protected | Update a budget limit by ID |
 | `DELETE` | `/api/budgets/:id` | Protected | Delete a budget by ID |
 | `GET` | `/api/analytics/summary` | Protected | Monthly overview, category breakdown, trend, and recent items |
+
+## Local Development
+
+1. **Install dependencies** from `Assignments/Expense_Budget_Tracker`:
+   ```bash
+   npm run install:all
+   ```
+2. **Configure environment variables:**
+   - Copy `server/.env.example` to `server/.env` and set `MONGO_URI` and `JWT_SECRET`.
+   - Copy `client/.env.example` to `client/.env` (optional in local dev since Vite proxies `/api` to `http://localhost:5000`).
+3. **Seed demo data (optional):**
+   ```bash
+   npm run seed
+   ```
+   Creates demo user `demo@expensetracker.dev` / `Demo@1234` with sample transactions and monthly budgets.
+4. **Start both server and client:**
+   ```bash
+   npm run dev
+   ```
+5. **Run verification suite (backend tests + frontend lint + production build):**
+   ```bash
+   npm test
+   ```
+
+## Hosting Instructions
+
+### Option A: Unified Deployment on Render (`render.yaml`)
+
+1. Provision a free cluster on **MongoDB Atlas** and copy your connection string (`MONGO_URI`).
+2. Create a new **Blueprint** or **Web Service** on **Render** pointing to this repository (`render.yaml` is pre-configured at `Assignments/Expense_Budget_Tracker/render.yaml`).
+3. Set the required environment variables in Render:
+   - `MONGO_URI`: Your MongoDB Atlas connection string
+   - `JWT_SECRET`: Auto-generated or a long random string
+   - `CLIENT_URL`: Your Render service URL (e.g., `https://expense-budget-tracker.onrender.com`)
+   - `SERVE_CLIENT`: `true` (serves `client/dist` directly from Express)
+4. Once deployed, update the **Live App URL** at the top of this README.
+
+### Option B: Split Hosting (Vercel Frontend + Render API)
+
+1. Deploy `server/` on **Render** with `SERVE_CLIENT=false` and `CLIENT_URL=https://<your-vercel-app>.vercel.app`.
+2. Deploy `client/` on **Vercel** (`client/vercel.json` handles SPA rewrites to `index.html`).
+3. Set `VITE_API_URL=https://<your-render-api>.onrender.com/api` in Vercel's environment variables.
