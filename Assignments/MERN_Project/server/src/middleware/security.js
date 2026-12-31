@@ -29,7 +29,11 @@ function buildCorsOptions(allowedOrigins = []) {
         return callback(null, true);
       }
       const normalized = origin.replace(/\/+$/, "");
-      if (allowSet.size === 0 || allowSet.has(normalized)) {
+      if (
+        allowSet.size === 0 ||
+        allowSet.has(normalized) ||
+        (process.env.VERCEL && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized))
+      ) {
         return callback(null, true);
       }
       const err = new Error("Not allowed by CORS");
