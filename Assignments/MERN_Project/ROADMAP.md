@@ -1,7 +1,7 @@
 # 6-Day Development & Commit Roadmap (54 Commits)
 
 Target: Minimum 50 meaningful commits across **Tuesday (2026-12-22)** to **Sunday (2026-12-27)** (~9 commits/day).
-Rule: Stage ONLY files inside `Assignments/Expense_Budget_Tracker/` on branch `main`. Never stage `.VSCodeCounter` or unrelated root deletions.
+Rule: Stage ONLY files inside `Assignments/MERN_Project/` on branch `main`. Never stage `.VSCodeCounter` or unrelated root deletions.
 
 ## Day 1 — Tuesday, 2026-12-22 (Backend Foundation & Auth)
 - [x] 1. Initialize Expense Budget Tracker workspace, gitignore, and README

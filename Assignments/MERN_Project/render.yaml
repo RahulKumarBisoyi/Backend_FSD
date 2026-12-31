@@ -3,7 +3,7 @@ services:
     name: expense-budget-tracker
     runtime: node
     plan: free
-    rootDir: Assignments/Expense_Budget_Tracker
+    rootDir: Assignments/MERN_Project
     buildCommand: npm --prefix server install && npm --prefix client install && npm --prefix client run build
     startCommand: npm --prefix server start
     healthCheckPath: /api/health

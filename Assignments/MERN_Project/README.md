@@ -5,7 +5,7 @@ A full-stack **MERN (MongoDB, Express.js, React.js, Node.js)** Expense & Budget 
 ## Live Deployment Link
 
 - **Live App URL:** _Pending deployment (to be updated after hosting on Render / Vercel + MongoDB Atlas)_
-- **GitHub Repository:** https://github.com/RahulKumarBisoyi/Backend_FSD/tree/main/Assignments/Expense_Budget_Tracker
+- **GitHub Repository:** https://github.com/RahulKumarBisoyi/Backend_FSD/tree/main/Assignments/MERN_Project
 
 ## Core Features
 
@@ -48,7 +48,7 @@ All `/api/expenses`, `/api/budgets`, `/api/analytics`, and `/api/auth/me` routes
 
 ## Local Development
 
-1. **Install dependencies** from `Assignments/Expense_Budget_Tracker`:
+1. **Install dependencies** from `Assignments/MERN_Project`:
    ```bash
    npm run install:all
    ```
@@ -74,7 +74,7 @@ All `/api/expenses`, `/api/budgets`, `/api/analytics`, and `/api/auth/me` routes
 ### Option A: Unified Deployment on Render (`render.yaml`)
 
 1. Provision a free cluster on **MongoDB Atlas** and copy your connection string (`MONGO_URI`).
-2. Create a new **Blueprint** or **Web Service** on **Render** pointing to this repository (`render.yaml` is pre-configured at `Assignments/Expense_Budget_Tracker/render.yaml`).
+2. Create a new **Blueprint** or **Web Service** on **Render** pointing to this repository (`render.yaml` is pre-configured at `Assignments/MERN_Project/render.yaml`).
 3. Set the required environment variables in Render:
    - `MONGO_URI`: Your MongoDB Atlas connection string
    - `JWT_SECRET`: Auto-generated or a long random string
