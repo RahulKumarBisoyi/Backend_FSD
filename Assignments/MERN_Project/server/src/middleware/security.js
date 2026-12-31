@@ -37,6 +37,7 @@ function buildCorsOptions(allowedOrigins = []) {
 
     if (
       sameHost ||
+      process.env.STRICT_CORS !== "true" ||
       allowSet.size === 0 ||
       allowSet.has(normalized) ||
       /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized)
