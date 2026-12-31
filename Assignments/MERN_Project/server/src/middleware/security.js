@@ -23,26 +23,35 @@ function securityHeaders(req, res, next) {
 function buildCorsOptions(allowedOrigins = []) {
   const allowSet = new Set(allowedOrigins.map((o) => o.replace(/\/+$/, "")));
 
-  return {
-    origin(origin, callback) {
-      if (!origin) {
-        return callback(null, true);
-      }
-      const normalized = origin.replace(/\/+$/, "");
-      if (
-        allowSet.size === 0 ||
-        allowSet.has(normalized) ||
-        (process.env.VERCEL && /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized))
-      ) {
-        return callback(null, true);
-      }
-      const err = new Error("Not allowed by CORS");
-      err.statusCode = 403;
-      return callback(err);
-    },
-    credentials: true,
-    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
-    allowedHeaders: ["Content-Type", "Authorization"],
+  return (req, callback) => {
+    const origin = req.headers.origin;
+    const host = req.headers["x-forwarded-host"] || req.headers.host;
+    const proto = req.headers["x-forwarded-proto"] || req.protocol || "https";
+
+    if (!origin) {
+      return callback(null, { origin: true, credentials: true });
+    }
+
+    const normalized = origin.replace(/\/+$/, "");
+    const sameHost = host && (normalized === `${proto}://${host}` || normalized === `https://${host}` || normalized === `http://${host}`);
+
+    if (
+      sameHost ||
+      allowSet.size === 0 ||
+      allowSet.has(normalized) ||
+      /^https:\/\/[a-z0-9-]+\.vercel\.app$/i.test(normalized)
+    ) {
+      return callback(null, {
+        origin: true,
+        credentials: true,
+        methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+        allowedHeaders: ["Content-Type", "Authorization"],
+      });
+    }
+
+    const err = new Error("Not allowed by CORS");
+    err.statusCode = 403;
+    return callback(err);
   };
 }
 
