@@ -1,0 +1,14 @@
+{
+  "name": "notes-portal-server",
+  "version": "1.0.0",
+  "description": "Assignment 4 - FSD Notes Portal Express backend",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "cors": "^2.8.5",
+    "express": "^4.21.2"
+  },
+  "license": "MIT"
+}
