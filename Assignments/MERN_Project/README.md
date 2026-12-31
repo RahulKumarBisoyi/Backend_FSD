@@ -69,21 +69,13 @@ All `/api/expenses`, `/api/budgets`, `/api/analytics`, and `/api/auth/me` routes
    npm test
    ```
 
-## Hosting Instructions
+## Hosting Instructions (Vercel + MongoDB Atlas)
 
-### Option A: Unified Deployment on Render (`render.yaml`)
-
-1. Provision a free cluster on **MongoDB Atlas** and copy your connection string (`MONGO_URI`).
-2. Create a new **Blueprint** or **Web Service** on **Render** pointing to this repository (`render.yaml` is pre-configured at `Assignments/MERN_Project/render.yaml`).
-3. Set the required environment variables in Render:
+1. Provision a free cluster on **MongoDB Atlas**, allow network access (`0.0.0.0/0`), and copy your connection string (`MONGO_URI`).
+2. Import the repository on **Vercel** with **Root Directory** set to `Assignments/MERN_Project` (`vercel.json` and `api/index.js` handle both the React frontend and Express API).
+3. Add the required environment variables in Vercel:
+   - `NODE_ENV`: `production`
    - `MONGO_URI`: Your MongoDB Atlas connection string
-   - `JWT_SECRET`: Auto-generated or a long random string
-   - `CLIENT_URL`: Your Render service URL (e.g., `https://expense-budget-tracker.onrender.com`)
-   - `SERVE_CLIENT`: `true` (serves `client/dist` directly from Express)
-4. Once deployed, update the **Live App URL** at the top of this README.
-
-### Option B: Split Hosting (Vercel Frontend + Render API)
-
-1. Deploy `server/` on **Render** with `SERVE_CLIENT=false` and `CLIENT_URL=https://<your-vercel-app>.vercel.app`.
-2. Deploy `client/` on **Vercel** (`client/vercel.json` handles SPA rewrites to `index.html`).
-3. Set `VITE_API_URL=https://<your-render-api>.onrender.com/api` in Vercel's environment variables.
+   - `JWT_SECRET`: A long random secret key
+   - `JWT_EXPIRES_IN`: `7d`
+4. Deploy — Vercel builds `client/dist` and routes `/api/*` requests to `api/index.js`.
