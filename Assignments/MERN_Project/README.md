@@ -4,7 +4,7 @@ A full-stack **MERN (MongoDB, Express.js, React.js, Node.js)** Expense & Budget 
 
 ## Live Deployment Link
 
-- **Live App URL:** _Pending deployment (to be updated after hosting on Render / Vercel + MongoDB Atlas)_
+- **Live App URL:** https://backendfsd-mernproject-hsgg5hfwd-rrr-8623.vercel.app/
 - **GitHub Repository:** https://github.com/RahulKumarBisoyi/Backend_FSD/tree/main/Assignments/MERN_Project
 
 ## Core Features
